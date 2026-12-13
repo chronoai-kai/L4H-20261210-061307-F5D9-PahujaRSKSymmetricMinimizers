@@ -101,7 +101,9 @@ theorem symmetricEntries_sum (matrix : Fin 4 → Fin 4 → ℕ)
 theorem pahuja_counterexample_of_symmetric_lower_bound
     (lower : ∀ matrix : Fin 4 → Fin 4 → ℕ, (∀ i j, matrix i j = matrix j i) →
       pahujaShape matrix = pahujaWitnessShape → 29 ≤ pahujaInversions matrix) :
-    ¬ wishpool_target_prop := by
+    ¬ (∀ (n : ℕ) (shape : List ℕ) (matrix : Fin n → Fin n → ℕ),
+      0 < n → PahujaIsPartitionN n shape → PahujaIsMinimal shape matrix →
+        ∀ i j, matrix i j = matrix j i) := by
   intro goal
   let S (cost : ℕ) : Prop :=
     ∃ matrix : Fin 4 → Fin 4 → ℕ,
